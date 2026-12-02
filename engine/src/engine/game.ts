@@ -284,7 +284,8 @@ function play(s: GameState, pid: PlayerId, card: Iid, targets: string[], pay?: P
     else fail('Only creatures can be played from your discard pile (paid with Corrupted Mana).');
   }
   if (d.type === 'Field' || d.type === 'Token' || d.type === 'Mana Token') fail(`${d.name} can't be played.`);
-  const incantationSpeed = d.type === 'Incantation' || d.speed === 'incantation' || hasKeyword(s, card, 'FLASH') || (d.type === 'Spell' && spellsAsIncantations(s, pid));
+  // Spells with INCANTATION (printed, or from Book of Spells) and creatures with FLASH: any time you have priority.
+  const incantationSpeed = d.speed === 'incantation' || hasKeyword(s, card, 'FLASH') || (d.type === 'Spell' && spellsAsIncantations(s, pid));
   if (incantationSpeed ? !canActAtIncantationSpeed(s, pid) : !isFreeMain(s, pid)) {
     fail(incantationSpeed ? 'You do not have priority.' : `${d.name} can only be played during your own Main phase with nothing on the stack.`);
   }
@@ -315,9 +316,9 @@ function play(s: GameState, pid: PlayerId, card: Iid, targets: string[], pay?: P
   });
   addToStack(s, item, pid);
   emit(s, { name: 'cardPlayed', subject: card, player: pid });
-  // Mimicry Magic: your next Spell or Incantation is copied (you may choose new targets).
+  // Mimicry Magic: your next Spell is copied (you may choose new targets).
   const pm = player(s, pid);
-  if ((pm.copyNext ?? 0) > 0 && (d.type === 'Spell' || d.type === 'Incantation')) {
+  if ((pm.copyNext ?? 0) > 0 && d.type === 'Spell') {
     pm.copyNext! -= 1;
     log(s, `Mimicry Magic copies ${d.name}.`);
     runQueue(s, [{ do: 'copyToken', target: 'self' }], { source: card, controller: pid, targets: [], vars: {} });

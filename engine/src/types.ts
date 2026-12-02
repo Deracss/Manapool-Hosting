@@ -7,7 +7,6 @@ export type CardType =
   | 'Creature'
   | 'Artifact'
   | 'Spell'
-  | 'Incantation'
   | 'Anthem'
   | 'Field'
   | 'Token'
@@ -67,6 +66,7 @@ export interface Filter {
   nonToken?: boolean;
   types?: CardType[]; // any of these types
   keywordRef?: string; // the card's text mentions this keyword (e.g. OFFER)
+  incantation?: boolean; // a Spell with INCANTATION (printed, or from Book of Spells)
   atkAbovePrinted?: number; // attack is at least this much above its printed attack
   statCounters?: boolean; // has +X/+Y counters
   token?: boolean; // is a token
@@ -303,7 +303,7 @@ export type StaticAbility =
   | { kind: 'equipAsArtifact' }
   | { kind: 'shield' } // Equipment: the equipped creature can't be targeted by your opponents' card effects
   | { kind: 'tavernBoost' } // the first boost each of your creatures gets in a battle from its own tribe counts for 1 more
-  | { kind: 'spellsAsIncantations' } // Book of Spells
+  | { kind: 'spellsAsIncantations' } // Book of Spells: your Spells gain INCANTATION
   | { kind: 'twinUpkeep' } // while equipped, this card is an Artifact, not a Creature (Arsen); // you may charge this many more cards each turn
 
 export type Replacement = { kind: 'extraTokens'; tribe: string; extra: number };

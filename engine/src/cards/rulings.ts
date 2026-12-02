@@ -144,7 +144,7 @@ export const rulingScripts: Record<string, CardScript> = {
         on: 'etb',
         subject: 'self',
         effects: [
-          { do: 'choose', from: { zone: 'deck', controller: 'you', types: ['Spell', 'Incantation'], keywordRef: 'OFFER' }, as: 'c', optional: true, prompt: 'Evil Spirit: choose a Spell or Incantation with OFFER' },
+          { do: 'choose', from: { zone: 'deck', controller: 'you', types: ['Spell'], keywordRef: 'OFFER' }, as: 'c', optional: true, prompt: 'Evil Spirit: choose a Spell with OFFER' },
           { do: 'moveToHand', target: 'var:c', reveal: true },
           { do: 'shuffleDeck' },
         ],
@@ -259,7 +259,7 @@ export const rulingScripts: Record<string, CardScript> = {
   },
 
   // ---------- Support cards ----------
-  'counter-the-counter': { targets: [{ kind: 'stackCard', types: ['Spell', 'Incantation'], negaters: true }], resolve: [{ do: 'negate', target: 'target:0' }, { do: 'if', cond: { varIs: ['negated', 1] }, then: [{ do: 'draw', n: 1 }] }] },
+  'counter-the-counter': { targets: [{ kind: 'stackCard', types: ['Spell'], negaters: true }], resolve: [{ do: 'negate', target: 'target:0' }, { do: 'if', cond: { varIs: ['negated', 1] }, then: [{ do: 'draw', n: 1 }] }] },
   'arcane-vanishing': { resolve: [{ do: 'fadeOut', filter: { controller: 'you' } }] },
   anthropomorph: {
     targets: [{ kind: 'creature' }],

@@ -70,7 +70,9 @@ function stripLeadingKeywords(text: string, kws: string[]): string {
 
 /** Printed card (deck builder, hand). */
 export function showDef(d: CardDef, number?: number): CardShow {
-  const kws = (d.script.keywords ?? []) as string[];
+  // A Spell with INCANTATION shows it on the keyword line (it opens the printed text).
+  const spellInc = d.type === 'Spell' && d.speed === 'incantation';
+  const kws = [...(spellInc ? ['INCANTATION'] : []), ...((d.script.keywords ?? []) as string[])];
   return {
     name: d.name,
     art: ART.has(d.id) ? d.id : undefined,
@@ -82,7 +84,7 @@ export function showDef(d: CardDef, number?: number): CardShow {
     // A token with no rules text still says what it is ("Zombie token.").
     text: stripLeadingKeywords(d.text, kws) || (d.type === 'Token' && d.tribe && !kws.length ? `${d.tribe} token.` : ''),
     keywords: kws.map((k) => ({ k, granted: false })),
-    incantation: d.type === 'Incantation' || d.speed === 'incantation' || kws.includes('FLASH'),
+    incantation: d.speed === 'incantation' || kws.includes('FLASH'),
     placeholderName: /#\d+$/.test(d.name),
     works: d.scripted || d.text.trim() === '',
     number: number ? `MP-${String(number).padStart(3, '0')}` : d.type === 'Field' ? 'FIELD' : d.type === 'Token' ? 'TOKEN' : undefined,
@@ -284,8 +286,13 @@ function typeLineOf(c: CardShow): string {
   return c.type;
 }
 
+/** The look of a card: Spells with INCANTATION keep the red frame. */
+function lookOf(c: CardShow): string {
+  return c.type === 'Spell' && c.incantation ? 'Incantation' : c.type;
+}
+
 function CardFace({ c }: { c: CardShow }) {
-  const th = THEMES[c.type] ?? THEMES.Creature;
+  const th = THEMES[lookOf(c)] ?? THEMES.Creature;
   const vars = { '--frame': th.frame, '--edge': th.edge, '--cpanel': th.panel, '--cink': th.ink, '--banner': th.banner } as CSSProperties;
   const nameSize = c.name.length <= 14 ? 36 : c.name.length <= 22 ? 31 : 27;
   const kws = c.keywords ?? [];
@@ -293,7 +300,7 @@ function CardFace({ c }: { c: CardShow }) {
   const weight = c.text.length + 30 * Math.max(0, c.text.split('\n').length - 1) + (kws.length ? 40 : 0);
   const textSize = weight <= 70 ? 23 : weight <= 120 ? 21 : weight <= 170 ? 19 : weight <= 230 ? 17 : 15.5;
   const hasStats = c.atk !== null && c.atk !== undefined;
-  const emblem = emblemFor(c.type, c.tribe);
+  const emblem = emblemFor(lookOf(c), c.tribe);
   return (
     <div className="card" style={vars}>
       <div className="banner">
@@ -354,8 +361,8 @@ const FA_LIGHT: Record<string, string> = { Creature: '#f3d58a', Token: '#f3d58a'
 
 /** Full-art frame: the art fills the card; the top and bottom darken behind the name and the text. */
 function FullArtFace({ c }: { c: CardShow }) {
-  const th = THEMES[c.type] ?? THEMES.Creature;
-  const vars = { '--frame': th.frame, '--edge': th.edge, '--light': FA_LIGHT[c.type] ?? '#f3d58a' } as CSSProperties;
+  const th = THEMES[lookOf(c)] ?? THEMES.Creature;
+  const vars = { '--frame': th.frame, '--edge': th.edge, '--light': FA_LIGHT[lookOf(c)] ?? '#f3d58a' } as CSSProperties;
   const kws = c.keywords ?? [];
   const reminder = !c.text.trim() && kws.length ? meaningOf(kws[0].k) : null;
   const weight = c.text.length + 30 * Math.max(0, c.text.split('\n').length - 1) + (kws.length ? 40 : 0);

@@ -24,7 +24,7 @@ export const incantationScripts: Record<string, CardScript> = {
 
   // Negate the play of an Incantation or Spell.
   no: {
-    targets: [{ kind: 'stackCard', types: ['Spell', 'Incantation'] }],
+    targets: [{ kind: 'stackCard', types: ['Spell'] }],
     resolve: [{ do: 'negate', target: 'target:0' }],
   },
 };

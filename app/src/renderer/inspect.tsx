@@ -59,7 +59,7 @@ export function InspectOverlay() {
             {typeLine}
             {card.cost !== null && card.cost !== undefined ? ` · Cost ${card.cost}` : ''}
             {hasStats ? ` · ${card.atk}/${card.def}` : ''}
-            {card.incantation ? ' · Incantation speed' : ''}
+            {card.incantation ? ' · any time you have priority' : ''}
           </p>
         </header>
         {kwText && (

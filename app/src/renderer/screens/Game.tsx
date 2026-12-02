@@ -1637,7 +1637,7 @@ export function Game({ setup, online, onExit, onRematch }: { setup?: GameSetup; 
                   </div>
                 );
               })}
-              {!s.players[discardOf].discard.length && <p className="muted">Empty. Played Spells and Incantations, destroyed cards and destroyed Mana Orbs go here.</p>}
+              {!s.players[discardOf].discard.length && <p className="muted">Empty. Played Spells, destroyed cards and destroyed Mana Orbs go here.</p>}
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
               <button type="button" className="btn primary" autoFocus onClick={() => setDiscardOf(null)}>
@@ -1865,10 +1865,10 @@ export function Game({ setup, online, onExit, onRematch }: { setup?: GameSetup; 
               <legend className="label" style={{ marginBottom: 8 }}>AUTO-PASS</legend>
               {(
                 [
-                  ['skipNothing', "Skip when I can't do anything", 'No playable Incantation or ability: pass automatically.'],
+                  ['skipNothing', "Skip when I can't do anything", 'No playable INCANTATION Spell, FLASH creature or ability: pass automatically.'],
                   ['stopAttacked', "Always stop when I'm attacked", 'Even with nothing to play, so you can watch the clash.'],
                   ['stopTargeted', 'Stop when a card targets my things', 'Your creature, artifact or anthem, or your card being played, is the target. This stops even when you skip all responses.'],
-                  ['stopOppEnd', "Stop at every opponent's End Phase", 'Your usual chance to use Incantations before your turn.'],
+                  ['stopOppEnd', "Stop at every opponent's End Phase", 'Your usual chance to play INCANTATION Spells before your turn.'],
                   ['skipOwnSteps', 'Skip my own empty Upkeep and Draw', 'Go straight to your Main phase when nothing triggers.'],
                 ] as [keyof AutoPass, string, string][]
               ).map(([k, title, note]) => (

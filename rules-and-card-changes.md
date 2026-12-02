@@ -82,6 +82,22 @@ Everything changed or clarified from the original rules PDF and Cards.xlsx, as u
 - **Tavern:** also: the first boost each of your creatures gets in a battle from a creature of its own tribe counts for 1 more.
 - **Vendor Street:** removed (same as Anthem #1).
 
+**Dec 2, 2026: Spells and Incantations merged**
+- There is no Incantation card type any more. All 30 former Incantations are **Spells with the INCANTATION keyword**; their text now opens with "INCANTATION -".
+- **INCANTATION:** this Spell may be played whenever you have priority (any turn, during combat, in response). Spells without it are Main phase only, as before.
+- **FLASH** (creatures): may be played as though it had INCANTATION.
+- Rewritten because they named the old types:
+  - **Book of Spells:** Your Spells gain INCANTATION.
+  - **Counterflux Reservoir:** Whenever an opponent plays a Spell with INCANTATION during your turn - Create 1 Mana Rock. (Spells that gain INCANTATION from Book of Spells count.)
+  - **Mimicry Magic:** INCANTATION - Copy your next Spell. You may choose new targets for the copy.
+  - **Echoes of the Past:** INCANTATION - Play a Spell from your discard pile. Pay its cost.
+  - **No!:** INCANTATION - Negate the play of a Spell.
+  - **Nullify the Arcane:** INCANTATION - Negate target Spell of cost 5 or greater.
+  - **Counter the Counter:** INCANTATION - Negate target Counter card (a Spell that negates). Draw 1 card.
+  - **Evil Spirit:** ETB - Search your deck for a Spell with OFFER, reveal it and add it to your hand. Shuffle.
+- Checked, no change needed: Arcane Spell, Echoing Reflection, Abyssal Disposal, Loki (FLASH), Price of Passage and every other card; none referred to the types.
+- On the cards, Spells with INCANTATION keep the red frame and lightning mark; the type line says SPELL.
+
 **Oct 24, 2026**
 - **Soul Collector:** now ON COMMAND **or ON OFFER** - Gain a Soul (an accepted OFFER counts).
 

@@ -19,9 +19,12 @@ test('new costs and types', () => {
   const cost = (n: string) => getDef(id(n)).cost;
   assert.equal(cost('Creature Retrieval'), 1);
   assert.equal(cost('Reanimation'), 3);
-  assert.equal(getDef(id('Reanimation')).type, 'Incantation');
-  assert.equal(getDef(id('Echoes of the Past')).type, 'Incantation');
-  assert.equal(getDef(id('Mimicry Magic')).type, 'Incantation');
+  assert.equal(getDef(id('Reanimation')).type, 'Spell');
+  assert.equal(getDef(id('Reanimation')).speed, 'incantation');
+  assert.equal(getDef(id('Echoes of the Past')).type, 'Spell');
+  assert.equal(getDef(id('Echoes of the Past')).speed, 'incantation');
+  assert.equal(getDef(id('Mimicry Magic')).type, 'Spell');
+  assert.equal(getDef(id('Mimicry Magic')).speed, 'incantation');
   assert.equal(cost('Mana Processing Unit'), 4);
   assert.equal(cost('Xavier, Vampire Groom'), 3);
   assert.equal(getDef(id('Inspired Vampire')).defense, 4);

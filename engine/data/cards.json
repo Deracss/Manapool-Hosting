@@ -17,7 +17,7 @@
     "EVASIVE": "Unblockable.",
     "FACEOFF": "You can select an opposing player's creature as an attack target.",
     "FADE OUT": "Leaves the game until the End Phase, then returns untapped to its controller's field. Counters stay.",
-    "FLASH": "May be played at Incantation speed.",
+    "FLASH": "May be played as though it had INCANTATION.",
     "GIFT": "Gift target player (unless specified) X. Counts as a contract per player.",
     "GUIDE": "Look at the top X cards. Put them back in any order or on the bottom in any order.",
     "HASTE": "Can attack and use TAP abilities the turn it is played.",
@@ -29,7 +29,8 @@
     "SACRIFICE": "Destroy a creature you control as a cost; gets around INDESTRUCTIBLE.",
     "SHAPESHIFTER": "This creature counts as every creature type.",
     "TRAMPLE": "As in MTG: excess attack over the blocker's defense is dealt to the defending player.",
-    "VIGILANCE": "This creature does not tap when attacking."
+    "VIGILANCE": "This creature does not tap when attacking.",
+    "INCANTATION": "This Spell may be played whenever you have priority: on any turn, during combat or in response to other cards."
   },
   "keywordsUsed": [
     "BOND",
@@ -49,6 +50,7 @@
     "FLASH",
     "GUIDE",
     "HASTE",
+    "INCANTATION",
     "INDESTRUCTIBLE",
     "INFECT",
     "OFFER",
@@ -58,7 +60,7 @@
   ],
   "notes": {
     "keywordRefs": "Keywords mentioned anywhere in the card text (innate or granted). Effect parsing comes in the engine step.",
-    "speed": "spell = Main phase only; incantation = any time (including your Main phase).",
+    "speed": "spell = Main phase only; incantation = any time you have priority (Spells with INCANTATION and creatures with FLASH).",
     "mana": "Any card may be charged face-down as a Mana Orb (1 mana). Orbs refill at Upkeep; Mana Rocks are tokens that stay until consumed."
   },
   "cards": [
@@ -291,8 +293,10 @@
       "type": "Anthem",
       "speed": "spell",
       "cost": 3,
-      "keywordRefs": [],
-      "text": "You can play Spells as though they were incantations. They are treated as both Spells and Incantations.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "Your Spells gain INCANTATION.",
       "source": {
         "tab": "Anthem",
         "row": 18
@@ -361,8 +365,10 @@
       "type": "Anthem",
       "speed": "spell",
       "cost": 3,
-      "keywordRefs": [],
-      "text": "Whenever an opponent uses an Incantation during your turn - Create 1 Mana Rock.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "Whenever an opponent plays a Spell with INCANTATION during your turn - Create 1 Mana Rock.",
       "source": {
         "tab": "Anthem",
         "row": 23
@@ -594,11 +600,13 @@
       "id": "mimicry-magic",
       "name": "Mimicry Magic",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Copy your next Spell or incantation. You may choose new targets for the copy.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Copy your next Spell. You may choose new targets for the copy.",
       "source": {
         "tab": "Spell",
         "row": 10
@@ -835,11 +843,13 @@
       "id": "reanimation",
       "name": "Reanimation",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 3,
-      "keywordRefs": [],
-      "text": "Return target creature from a discard pile to your field.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Return target creature from a discard pile to your field.",
       "source": {
         "tab": "Spell",
         "row": 27
@@ -949,11 +959,13 @@
       "id": "echoes-of-the-past",
       "name": "Echoes of the Past",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Play a Spell or Incantation from your discard pile. Pay its cost.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Play a Spell from your discard pile. Pay its cost.",
       "source": {
         "tab": "Spell",
         "row": 35
@@ -1021,13 +1033,14 @@
       "id": "morale-boost",
       "name": "Morale Boost",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "CLASH"
       ],
-      "text": "ON ANY CLASH - Target creature gains +2/0 or +0/2 until the end of Combat",
+      "text": "INCANTATION - ON ANY CLASH - Target creature gains +2/0 or +0/2 until the end of Combat",
       "source": {
         "tab": "Incantation",
         "row": 2
@@ -1037,11 +1050,13 @@
       "id": "fireball",
       "name": "Fireball",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Deal 3 damage to any creature.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Deal 3 damage to any creature.",
       "source": {
         "tab": "Incantation",
         "row": 3
@@ -1051,11 +1066,13 @@
       "id": "divine-judgment",
       "name": "Divine judgment",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Destroy a creature with mana cost 4 or less.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Destroy a creature with mana cost 4 or less.",
       "source": {
         "tab": "Incantation",
         "row": 4
@@ -1065,11 +1082,13 @@
       "id": "no",
       "name": "No!",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Negate the play of an Incantation or Spell.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Negate the play of a Spell.",
       "source": {
         "tab": "Incantation",
         "row": 5
@@ -1079,11 +1098,13 @@
       "id": "two-for-one",
       "name": "Two for one",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Draw 3 cards and lose 1 life.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Draw 3 cards and lose 1 life.",
       "source": {
         "tab": "Incantation",
         "row": 6
@@ -1093,11 +1114,13 @@
       "id": "blink",
       "name": "Blink",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
-      "keywordRefs": [],
-      "text": "Target permanent leaves the field. It returns to the field at the end of the turn.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Target permanent leaves the field. It returns to the field at the end of the turn.",
       "source": {
         "tab": "Incantation",
         "row": 7
@@ -1107,11 +1130,13 @@
       "id": "bounce",
       "name": "Bounce",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Return target permanent from the field to the owner's hand.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Return target permanent from the field to the owner's hand.",
       "source": {
         "tab": "Incantation",
         "row": 8
@@ -1121,11 +1146,13 @@
       "id": "end-of-war",
       "name": "End of War",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 7,
-      "keywordRefs": [],
-      "text": "Destroy all creatures on the field.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Destroy all creatures on the field.",
       "source": {
         "tab": "Incantation",
         "row": 9
@@ -1135,13 +1162,14 @@
       "id": "shields-up",
       "name": "Shields Up!",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "CLASH"
       ],
-      "text": "ON ANY CLASH - Target creature gains +0/2 until the end of CLASH.",
+      "text": "INCANTATION - ON ANY CLASH - Target creature gains +0/2 until the end of CLASH.",
       "source": {
         "tab": "Incantation",
         "row": 10
@@ -1151,11 +1179,13 @@
       "id": "confused-knight",
       "name": "Confused Knight",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
-      "keywordRefs": [],
-      "text": "Switch target creature's attack with its defense.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Switch target creature's attack with its defense.",
       "source": {
         "tab": "Incantation",
         "row": 11
@@ -1165,14 +1195,15 @@
       "id": "power-chord",
       "name": "Power Chord",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "CRITICAL",
         "CLASH"
       ],
-      "text": "ON ANY CLASH - Target creature gains CRITICAL until the end of CLASH.",
+      "text": "INCANTATION - ON ANY CLASH - Target creature gains CRITICAL until the end of CLASH.",
       "source": {
         "tab": "Incantation",
         "row": 12
@@ -1182,13 +1213,14 @@
       "id": "angel-s-protection",
       "name": "Angel's Protection",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "INDESTRUCTIBLE"
       ],
-      "text": "Target creature gains INDESTRUCTIBLE until the end of the turn.",
+      "text": "INCANTATION - Target creature gains INDESTRUCTIBLE until the end of the turn.",
       "source": {
         "tab": "Incantation",
         "row": 13
@@ -1198,11 +1230,13 @@
       "id": "low-kick",
       "name": "Low Kick",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 4,
-      "keywordRefs": [],
-      "text": "Destroy all tapped creatures an opponent you battled this turn controls.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Destroy all tapped creatures an opponent you battled this turn controls.",
       "source": {
         "tab": "Incantation",
         "row": 14
@@ -1212,11 +1246,13 @@
       "id": "echoing-reflection",
       "name": "Echoing Reflection",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 3,
-      "keywordRefs": [],
-      "text": "Copy target card being played.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Copy target card being played.",
       "source": {
         "tab": "Incantation",
         "row": 15
@@ -1226,11 +1262,13 @@
       "id": "nullify-the-arcane",
       "name": "Nullify the Arcane",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Negate target Incantation or Spell of cost 5 or greater.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Negate target Spell of cost 5 or greater.",
       "source": {
         "tab": "Incantation",
         "row": 16
@@ -1240,13 +1278,14 @@
       "id": "price-of-passage",
       "name": "Price of Passage",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "OFFER"
       ],
-      "text": "OFFER a player to pay 1; otherwise negate the card being played.",
+      "text": "INCANTATION - OFFER a player to pay 1; otherwise negate the card being played.",
       "source": {
         "tab": "Incantation",
         "row": 17
@@ -1256,11 +1295,13 @@
       "id": "shadowbane-sacrifice",
       "name": "Shadowbane Sacrifice",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Negate target card being played and destroy 1 creature you control.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Negate target card being played and destroy 1 creature you control.",
       "source": {
         "tab": "Incantation",
         "row": 18
@@ -1270,13 +1311,14 @@
       "id": "swords-up",
       "name": "Swords Up!",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
       "keywordRefs": [
+        "INCANTATION",
         "CLASH"
       ],
-      "text": "ON ANY CLASH - Target creature gains +2/0 until the end of CLASH.",
+      "text": "INCANTATION - ON ANY CLASH - Target creature gains +2/0 until the end of CLASH.",
       "source": {
         "tab": "Incantation",
         "row": 19
@@ -1286,13 +1328,14 @@
       "id": "god-s-blessing",
       "name": "God's Blessing",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 3,
       "keywordRefs": [
+        "INCANTATION",
         "INDESTRUCTIBLE"
       ],
-      "text": "All your creatures gain INDESTRUCTIBLE until the end of the turn",
+      "text": "INCANTATION - All your creatures gain INDESTRUCTIBLE until the end of the turn",
       "source": {
         "tab": "Incantation",
         "row": 21
@@ -1302,11 +1345,13 @@
       "id": "topple-the-mighty",
       "name": "Topple the Mighty",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Destroy a creature with mana cost 5 or higher.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Destroy a creature with mana cost 5 or higher.",
       "source": {
         "tab": "Incantation",
         "row": 22
@@ -1316,13 +1361,14 @@
       "id": "fury-surge",
       "name": "Fury Surge",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
       "keywordRefs": [
+        "INCANTATION",
         "DOUBLE STRIKE"
       ],
-      "text": "ON ATTACK - Target attacking creature gains DOUBLE STRIKE until the end of Battle.",
+      "text": "INCANTATION - ON ATTACK - Target attacking creature gains DOUBLE STRIKE until the end of Battle.",
       "source": {
         "tab": "Incantation",
         "row": 23
@@ -1332,11 +1378,13 @@
       "id": "apocalyptic-cleansing",
       "name": "Apocalyptic Cleansing",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 9,
-      "keywordRefs": [],
-      "text": "Destroy all cards on the field.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Destroy all cards on the field.",
       "source": {
         "tab": "Incantation",
         "row": 24
@@ -1346,13 +1394,14 @@
       "id": "arcane-vanishing",
       "name": "Arcane Vanishing",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 4,
       "keywordRefs": [
+        "INCANTATION",
         "FADE OUT"
       ],
-      "text": "Your permanents FADE OUT.",
+      "text": "INCANTATION - Your permanents FADE OUT.",
       "source": {
         "tab": "Incantation",
         "row": 25
@@ -1362,13 +1411,14 @@
       "id": "artificer-s-insight",
       "name": "Artificer's Insight",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
       "keywordRefs": [
+        "INCANTATION",
         "GUIDE"
       ],
-      "text": "GUIDE 3, Draw 1 card. You may reveal the card if it's an Artifact and create 1 Mana Rock.",
+      "text": "INCANTATION - GUIDE 3, Draw 1 card. You may reveal the card if it's an Artifact and create 1 Mana Rock.",
       "source": {
         "tab": "Incantation",
         "row": 26
@@ -1378,11 +1428,13 @@
       "id": "forgotten-memory",
       "name": "Forgotten Memory",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 2,
-      "keywordRefs": [],
-      "text": "Add 1 card from your drop to your hand.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Add 1 card from your drop to your hand.",
       "source": {
         "tab": "Incantation",
         "row": 27
@@ -1392,11 +1444,13 @@
       "id": "summoning-seal",
       "name": "Summoning Seal",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
-      "keywordRefs": [],
-      "text": "Negate the Play of a Creature. Its controller creates 1 Mana Rock.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Negate the Play of a Creature. Its controller creates 1 Mana Rock.",
       "source": {
         "tab": "Incantation",
         "row": 28
@@ -1406,11 +1460,13 @@
       "id": "counter-the-counter",
       "name": "Counter the Counter",
       "nameIsPlaceholder": false,
-      "type": "Incantation",
+      "type": "Spell",
       "speed": "incantation",
       "cost": 1,
-      "keywordRefs": [],
-      "text": "Negate target Counter card (a Spell or Incantation that negates). Draw 1 card.",
+      "keywordRefs": [
+        "INCANTATION"
+      ],
+      "text": "INCANTATION - Negate target Counter card (a Spell that negates). Draw 1 card.",
       "source": {
         "tab": "Incantation",
         "row": 29
@@ -3521,7 +3577,7 @@
       "keywordRefs": [
         "OFFER"
       ],
-      "text": "ETB - Search your deck for a Spell or Incantation with OFFER, reveal it and add it to your hand. Shuffle.",
+      "text": "ETB - Search your deck for a Spell with OFFER, reveal it and add it to your hand. Shuffle.",
       "source": {
         "tab": "Demon",
         "row": 12

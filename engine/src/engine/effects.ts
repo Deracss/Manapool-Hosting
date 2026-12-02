@@ -1,6 +1,6 @@
 // The effect interpreter. Effects run from a flat queue so that a choice can pause and resume them.
 import type { Condition, Effect, EffectCtx, GameState, Iid, Num, PlayerId, PlayerRef, Ref, TargetSpec } from '../types.ts';
-import { attackOf, defenseOf, hasKeyword, hasStatic, hasTribe, isCreature, keywordsOf, listMatching, matches, shieldedFrom, spellsAsIncantations } from './stats.ts';
+import { attackOf, defenseOf, hasKeyword, hasStatic, hasTribe, isCreature, keywordsOf, listMatching, matches, shieldedFrom } from './stats.ts';
 import {
   chargeCard,
   createTokens,
@@ -157,9 +157,7 @@ export function targetOptions(s: GameState, spec: TargetSpec, controller: Player
     return s.stack.flatMap((it) => {
       if (it.kind !== 'card' || it.iid === source) return [];
       const type = defOf(s, it.iid).type;
-      // Book of Spells: its controller's Spells count as Incantations too.
-      const asIncantation = type === 'Spell' && spec.types.includes('Incantation') && spellsAsIncantations(s, it.controller);
-      if (!spec.types.includes(type) && !asIncantation) return [];
+      if (!spec.types.includes(type)) return [];
       if (spec.negaters && !(defOf(s, it.iid).script.resolve ?? []).some((x) => x.do === 'negate')) return [];
       if (spec.minCost !== undefined && (defOf(s, it.iid).cost ?? 0) < spec.minCost) return [];
       return [it.iid];
@@ -697,8 +695,8 @@ export function runQueue(s: GameState, queue: Effect[], ctx: EffectCtx): 'done' 
           log(s, `${pname(s, ctx.controller)} creates a token copy of ${d.name}.`);
           break;
         }
-        if (d.type !== 'Spell' && d.type !== 'Incantation') break;
-        // A copied Spell or Incantation goes on the stack (it isn't cast, so it costs nothing and ignores play conditions).
+        if (d.type !== 'Spell') break;
+        // A copied Spell goes on the stack (it isn't cast, so it costs nothing and ignores play conditions).
         const copy = newInstance(s, d.id, ctx.controller, true);
         const spec = d.script.targets?.[0];
         if (!spec) {

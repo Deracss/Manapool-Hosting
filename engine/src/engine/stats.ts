@@ -175,6 +175,13 @@ export function spellsAsIncantations(s: GameState, pid: PlayerId): boolean {
   return player(s, pid).field.some((iid) => hasStatic(s, iid, 'spellsAsIncantations'));
 }
 
+/** A Spell with INCANTATION: printed on the card, or given to all your Spells by Book of Spells. */
+export function hasIncantation(s: GameState, iid: Iid): boolean {
+  const d = defOf(s, iid);
+  if (d.type !== 'Spell') return false;
+  return d.speed === 'incantation' || spellsAsIncantations(s, controllerOf(s, iid));
+}
+
 /** Discount on a card `pid` is about to play, from cards like Tavern and Foundry Stone. */
 export function costReductionFor(s: GameState, pid: PlayerId, card: Iid): number {
   let n = 0;
@@ -217,6 +224,7 @@ export function matches(s: GameState, iid: Iid, f: Filter, viewer: PlayerId, src
   if (f.tapped && (!perm || !perm.tapped)) return false;
   if (f.hasCounters && (!perm || perm.counters === 0)) return false;
   if (f.types && !f.types.some((t) => isType(s, iid, t))) return false;
+  if (f.incantation && !hasIncantation(s, iid)) return false;
   if (f.keywordRef && !new RegExp(`\\b${f.keywordRef}\\b`).test(d.text)) return false;
   if (f.attacking && s.combat?.attacker !== iid) return false;
   if (f.statCounters && (!perm || (!perm.counterAtk && !perm.counterDef))) return false;

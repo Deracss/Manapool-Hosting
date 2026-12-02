@@ -23,7 +23,7 @@ export function HowToPlay({ onBack }: { onBack: () => void }) {
           <h2>Card speeds</h2>
           <ul>
             <li><b>Spell speed:</b> only in your own Main phase, with nothing waiting on the stack.</li>
-            <li><b>Incantation speed</b> (lightning bolt on the card): whenever you have priority, including on other players' turns.</li>
+            <li><b>INCANTATION</b> (lightning bolt on the card): a Spell with INCANTATION can be played whenever you have priority, including on other players' turns. Creatures with FLASH can too.</li>
           </ul>
           <h2>Combat</h2>
           <ul>
@@ -37,7 +37,7 @@ export function HowToPlay({ onBack }: { onBack: () => void }) {
           <ul>
             <li>Click a card in your hand to play it or charge it. Click your creature to attack or use its ability.</li>
             <li>Hover any card to read it in the panel on the right. <b>Hold Alt</b> while hovering a card to see it large, with its full text, its current state and an explanation of every keyword on it. This works on your Mana Orbs too, to see which card you charged.</li>
-            <li>When a bot plays something you can respond to, you get priority: play an Incantation or press <b>Pass</b>. With auto-pass on (Menu during a game), the game skips your priority when you have nothing you could play.</li>
+            <li>When a bot plays something you can respond to, you get priority: play a Spell with INCANTATION or press <b>Pass</b>. With auto-pass on (Menu during a game), the game skips your priority when you have nothing you could play.</li>
           </ul>
           <h2>Card status</h2>
           <p>Every card in the five precon decks works. A few other cards aren't scripted yet: the deck builder marks them "Effect not working yet". They can still be played; creatures fight with their printed stats, and other cards do nothing.</p>

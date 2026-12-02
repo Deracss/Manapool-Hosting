@@ -2,7 +2,7 @@
 import type { ActivatedAbility, CardScript, Effect, Filter } from '../types.ts';
 
 const yourCreatures: Filter = { controller: 'you', type: 'Creature' };
-const anyStackCard = { kind: 'stackCard' as const, types: ['Creature', 'Artifact', 'Spell', 'Incantation', 'Anthem'] as ('Creature' | 'Artifact' | 'Spell' | 'Incantation' | 'Anthem')[] };
+const anyStackCard = { kind: 'stackCard' as const, types: ['Creature', 'Artifact', 'Spell', 'Anthem'] as ('Creature' | 'Artifact' | 'Spell' | 'Anthem')[] };
 const tapFor = (label: string, effects: Effect[]): ActivatedAbility => ({ label, cost: { tap: true }, effects });
 
 export const balanceScripts: Record<string, CardScript> = {
@@ -18,7 +18,7 @@ export const balanceScripts: Record<string, CardScript> = {
   // Play a Spell or Incantation from your discard pile. Pay its cost.
   'echoes-of-the-past': {
     resolve: [
-      { do: 'choose', from: { zone: 'discard', controller: 'you', types: ['Spell', 'Incantation'], other: true }, as: 'e', optional: true, prompt: 'Echoes of the Past: choose a Spell or Incantation in your discard pile to play' },
+      { do: 'choose', from: { zone: 'discard', controller: 'you', types: ['Spell'], other: true }, as: 'e', optional: true, prompt: 'Echoes of the Past: choose a Spell in your discard pile to play' },
       { do: 'if', cond: { varSet: 'e' }, then: [{ do: 'may', prompt: 'Echoes of the Past: pay its cost and play it?', cost: { costOf: 'var:e' }, then: [{ do: 'castCard', target: 'var:e' }] }] },
     ],
   },
@@ -129,7 +129,7 @@ export const balanceScripts: Record<string, CardScript> = {
   'goblin-assembly': { triggers: [{ label: 'Goblin Token', on: 'drawStep', condition: { eventPlayerIsYou: true }, effects: [{ do: 'createToken', token: 'goblin-token', n: 1 }] }] },
   // Whenever an opponent uses an Incantation during your turn - Create 1 Mana Rock.
   'counterflux-reservoir': {
-    triggers: [{ label: 'Mana Rock', on: 'cardPlayed', subject: { type: 'Incantation' }, condition: { and: [{ isYourTurn: true }, { not: { eventPlayerIsYou: true } }] }, effects: [{ do: 'createRock', n: 1 }] }],
+    triggers: [{ label: 'Mana Rock', on: 'cardPlayed', subject: { type: 'Spell', incantation: true }, condition: { and: [{ isYourTurn: true }, { not: { eventPlayerIsYou: true } }] }, effects: [{ do: 'createRock', n: 1 }] }],
   },
   // ILLUSION 3/1 attacking target player (it stays on the field afterwards).
   shade: {
@@ -195,7 +195,7 @@ export const balanceScripts: Record<string, CardScript> = {
   // ON ANY CLASH - Target creature gains CRITICAL until the end of the clash.
   'power-chord': { playCondition: { clashInProgress: true }, targets: [{ kind: 'creature' }], resolve: [{ do: 'grant', target: 'target:0', keyword: 'CRITICAL', until: 'battle' }] },
   // Negate target Incantation or Spell of cost 5 or greater.
-  'nullify-the-arcane': { targets: [{ kind: 'stackCard', types: ['Spell', 'Incantation'], minCost: 5 }], resolve: [{ do: 'negate', target: 'target:0' }] },
+  'nullify-the-arcane': { targets: [{ kind: 'stackCard', types: ['Spell'], minCost: 5 }], resolve: [{ do: 'negate', target: 'target:0' }] },
   // All your creatures gain INDESTRUCTIBLE until the end of the turn.
   'god-s-blessing': { resolve: [{ do: 'grantAll', filter: { type: 'Creature', controller: 'you' }, keyword: 'INDESTRUCTIBLE', until: 'turn' }] },
   // ON ATTACK - Target attacking creature gains DOUBLE STRIKE until the end of the battle.

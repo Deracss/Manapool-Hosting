@@ -994,7 +994,8 @@ export function useTableFx(s: GameState, enabled: boolean) {
       // 1 · Playing a card: a sound for its type.
       const PLAY_SOUND: Record<string, Parameters<typeof playSound>[0]> = { Creature: 'playCreature', Spell: 'playSpell', Incantation: 'playIncantation', Artifact: 'playArtifact', Anthem: 'playAnthem' };
       for (const it of fresh) {
-        const k = PLAY_SOUND[getDef(s.cards[(it as { iid: Iid }).iid].cardId).type];
+        const pd = getDef(s.cards[(it as { iid: Iid }).iid].cardId);
+        const k = PLAY_SOUND[pd.type === 'Spell' && pd.speed === 'incantation' ? 'Incantation' : pd.type];
         if (k) snd(k);
       }
 
@@ -1056,8 +1057,9 @@ export function useTableFx(s: GameState, enabled: boolean) {
           if (at) bs.push({ id: nextId.current++, kind: 'negate', rect: at, show: showInGame(before, it.iid), delay: 0 });
           snd('negate');
         } else if (newLog.some((l) => l.includes(`Resolving ${name}`))) {
-          const type = getDef(before.cards[it.iid].cardId).type;
-          if (type !== 'Spell' && type !== 'Incantation') continue;
+          const rd = getDef(before.cards[it.iid].cardId);
+          if (rd.type !== 'Spell') continue;
+          const type = rd.speed === 'incantation' ? 'Incantation' : 'Spell';
           const targets = it.targets.filter((tg) => R.get(tg));
           for (const tg of targets) {
             for (let k = 0; k < 4; k++) fly('mote', at, R.get(tg), { size: { w: 10, h: 10 }, s0: 1, s1: 0.6, o1: 0, ms: 520, delay: k * 50, scatter: 30, color: themeColor(type) });
@@ -1365,11 +1367,11 @@ export function permRank(s: GameState, iid: Iid): number {
 }
 
 const HAND_TYPE: Record<string, number> = { Creature: 0, Artifact: 1, Anthem: 2, Field: 3, Spell: 4, Incantation: 5 };
-/** Your hand: cost low to high, then Creature · Artifact · Anthem · Field · Spell · Incantation, then name. */
+/** Your hand: cost low to high, then Creature · Artifact · Anthem · Field · Spell · Spell with INCANTATION, then name. */
 export function sortHand(s: GameState, ids: Iid[]): Iid[] {
   const key = (iid: Iid) => {
     const d = getDef(s.cards[iid].cardId);
-    return { c: d.cost ?? 0, t: HAND_TYPE[d.type] ?? 9, n: d.name };
+    return { c: d.cost ?? 0, t: HAND_TYPE[d.type === 'Spell' && d.speed === 'incantation' ? 'Incantation' : d.type] ?? 9, n: d.name };
   };
   return [...ids].sort((a, b) => {
     const x = key(a);

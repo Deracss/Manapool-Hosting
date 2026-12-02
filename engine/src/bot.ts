@@ -160,7 +160,7 @@ export function botAction(s: GameState, rollFor?: PlayerId): Action {
   for (const card of p.hand) {
     const d2 = defOf(s, card);
     if (!d2.scripted || !(d2.script.targets?.length) || kindOf(d2) !== 'harm' || d2.script.playCondition) continue;
-    const a = bestTargets(s, pid, card, 'harm', d2.type === 'Incantation' ? 3 : 2);
+    const a = bestTargets(s, pid, card, 'harm', d2.speed === 'incantation' ? 3 : 2);
     if (a && legal(s, a)) return a;
   }
 
@@ -293,7 +293,7 @@ function respond(s: GameState, pid: PlayerId): Action | null {
   const p = s.players[pid];
   const quick = p.hand.filter((c) => {
     const d = defOf(s, c);
-    return d.scripted && (d.type === 'Incantation' || d.speed === 'incantation' || hasKeyword(s, c, 'FLASH'));
+    return d.scripted && (d.speed === 'incantation' || hasKeyword(s, c, 'FLASH'));
   });
   if (!quick.length) return null;
   const top = s.stack[s.stack.length - 1];

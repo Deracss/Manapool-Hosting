@@ -7,7 +7,7 @@ const TERMS: Record<string, string> = {
   ...ENGINE,
   // Clearer wording for players than the short rules-document versions.
   TRAMPLE: "When this creature's attack is higher than its blocker's defense, the extra attack also goes through to the defending player.",
-  FLASH: "This card can be played at Incantation speed: any time you have priority, even on another player's turn.",
+  FLASH: "This creature can be played as though it had INCANTATION: any time you have priority, even on another player's turn.",
   RECONFIGURE: 'Once per round (from the start of your turn to your next), you may untap this card whenever you have priority.',
   CLASH: 'Combat between two creatures: an attacker and the creature defending against it (a blocker or a FACEOFF target).',
   EVASIVE: "Can't be blocked.",
@@ -52,7 +52,7 @@ export const TYPE_HELP: Record<string, string> = {
   Artifact: 'Artifacts stay on the field and usually have abilities you can use.',
   Anthem: 'Anthems stay on the field and give you an ongoing effect.',
   Spell: 'Play only during your own Main phase, when nothing is waiting on the stack. Then it goes to your discard pile.',
-  Incantation: 'Play any time you have priority, even on another player\'s turn or in response to another card. Then it goes to your discard pile.',
+  INCANTATION: 'This Spell can be played any time you have priority, even on another player\'s turn or in response to another card. Then it goes to your discard pile.',
   Field: 'Chosen before the game. Its effects last all game.',
   'Mana Token': 'A token in your mana pool worth 1 mana.',
 };

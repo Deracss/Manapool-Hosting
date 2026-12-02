@@ -12,7 +12,7 @@ import { termsIn, TYPE_HELP } from '../glossary';
 import { BackButton } from './common';
 
 const TYPES = ['Creature', 'Artifact', 'Spell', 'Incantation', 'Anthem'];
-const TYPE_ORDER: Record<string, number> = { Creature: 0, Artifact: 1, Anthem: 2, Spell: 3, Incantation: 4 };
+const TYPE_ORDER: Record<string, number> = { Creature: 0, Artifact: 1, Anthem: 2, Spell: 3 };
 const TYPE_PLURAL: Record<string, string> = { Creature: 'Creatures', Artifact: 'Artifacts', Anthem: 'Anthems', Spell: 'Spells', Incantation: 'Incantations' };
 const TRIBES = ['Goblin', 'Zombie', 'Vampire', 'Human', 'Druid', 'Construct', 'Demon', 'Dragon', 'Dragon Rider', 'God', 'Demigod'];
 const COSTS = ['1', '2', '3', '4', '5', '6', '7+'];
@@ -109,7 +109,8 @@ export function DeckBuilder({ initialDeckId, onBack, onPlay }: { initialDeckId?:
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = DECKABLE.filter((d) => {
-      if (types.size && !types.has(d.type)) return false;
+      // "Incantation" filters Spells with INCANTATION.
+      if (types.size && !types.has(d.type) && !(types.has('Incantation') && d.type === 'Spell' && d.speed === 'incantation')) return false;
       if (tribes.size && !tribes.has(d.tribe ?? '')) return false;
       if (costs.size) {
         const c = costOf(d);
