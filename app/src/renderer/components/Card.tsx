@@ -286,9 +286,9 @@ function typeLineOf(c: CardShow): string {
   return c.type;
 }
 
-/** The look of a card: Spells with INCANTATION keep the red frame. */
+/** The look of a card: one frame per type (Spells with INCANTATION share the Spell frame). */
 function lookOf(c: CardShow): string {
-  return c.type === 'Spell' && c.incantation ? 'Incantation' : c.type;
+  return c.type;
 }
 
 function CardFace({ c }: { c: CardShow }) {
