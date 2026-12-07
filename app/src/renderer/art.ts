@@ -52,6 +52,9 @@ export const ART = new Set([
   'weapons-rack',
   'dark-dealings',
   'elemental-well',
+  'foundry-stone',
+  'mana-portal',
+  'machinist-s-reservoir',
 ]);
 
 export const artUrl = (id: string) => `assets/art/${id}.jpg`;
