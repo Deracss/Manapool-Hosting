@@ -44,6 +44,14 @@ export const ART = new Set([
   'insight-orb',
   'crystal-nexus',
   'corrupted-mana-tree',
+  'exalted-weapon',
+  'runes-of-configuration',
+  'resonant-mana-node',
+  'shifting-relic',
+  'unholy-grimoire',
+  'weapons-rack',
+  'dark-dealings',
+  'elemental-well',
 ]);
 
 export const artUrl = (id: string) => `assets/art/${id}.jpg`;
