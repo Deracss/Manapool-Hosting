@@ -38,6 +38,12 @@ export const ART = new Set([
   'artifact-1',
   'automaton-forge',
   'the-gods-blessing',
+  'god-s-blessing',
+  'magic-shield',
+  'mana-conductor',
+  'insight-orb',
+  'crystal-nexus',
+  'corrupted-mana-tree',
 ]);
 
 export const artUrl = (id: string) => `assets/art/${id}.jpg`;
