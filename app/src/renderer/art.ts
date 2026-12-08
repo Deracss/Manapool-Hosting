@@ -55,6 +55,21 @@ export const ART = new Set([
   'foundry-stone',
   'mana-portal',
   'machinist-s-reservoir',
+  'path-of-the-seer',
+  'demon-pit',
+  'mana-droid',
+  'nature-s-dance',
+  'arcane-foundry',
+  'blood-vial',
+  'book-of-spells',
+  'corruption-engine',
+  'counterflux-reservoir',
+  'database',
+  'dragonheart-incubation',
+  'frog-song',
+  'gambler-s-bounty',
+  'goblin-assembly',
+  'lair-entrance',
 ]);
 
 export const artUrl = (id: string) => `assets/art/${id}.jpg`;
